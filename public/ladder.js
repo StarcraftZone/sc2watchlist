@@ -63,44 +63,44 @@ export async function loadLadder(players, base, now = Date.now()) {
     getList(base, 'character-teams', { queue: 'LOTV_1V1', season, characterId: characterIds.join(',') })
   ));
 
-  const bestTeams = new Map();
+  const teamsByCharacter = new Map();
   for (const team of batches.flat()) {
     const [member] = team.members ?? [];
-    const id = member?.character.id;
-    if (!members.has(id) || !Number.isFinite(team.rating) ||
-        team.season !== regionalSeasons.get(team.region)?.pulseSeasonId) continue;
-    const chosen = bestTeams.get(id);
-    if (!chosen || team.rating > chosen.rating ||
-        (team.rating === chosen.rating && team.globalRank > 0 &&
-          (!(chosen.globalRank > 0) || team.globalRank < chosen.globalRank))) {
-      bestTeams.set(id, team);
-    }
+    const id = member?.character?.id;
+    if (!members.has(id) || team.season !== regionalSeasons.get(team.region)?.pulseSeasonId) continue;
+    if (!teamsByCharacter.has(id)) teamsByCharacter.set(id, []);
+    teamsByCharacter.get(id).push(team);
   }
 
-  const rows = players.map(({ name, characterId }) => {
+  return players.flatMap(({ name, characterId }) => {
     const member = members.get(characterId);
-    const team = bestTeams.get(characterId);
-    const wins = team?.wins;
-    const losses = team?.losses;
-    const games = (wins ?? 0) + (losses ?? 0) + (team?.ties ?? 0);
     const region = member?.character.region;
-    return {
+    const account = {
       characterId,
       name: name ?? member?.proNickname ?? member?.character.name ?? `角色 ${characterId}`,
       account: member?.character.name,
       region,
       season: regionalSeasons.get(region),
-      race: team && pickRace(team, team.members[0]),
-      league: team?.league?.type,
-      tier: team?.tierType,
-      rating: team?.rating,
-      globalRank: team?.globalRank,
-      regionRank: team?.regionRank,
-      games: team ? games : undefined,
-      wins,
-      losses,
-      winRate: games ? (wins ?? 0) / games : undefined,
     };
+    const teams = teamsByCharacter.get(characterId);
+    if (!teams) return [account];
+
+    return teams.map((team) => {
+      const { wins, losses } = team;
+      const games = (wins ?? 0) + (losses ?? 0) + (team.ties ?? 0);
+      return {
+        ...account,
+        race: pickRace(team, team.members[0]),
+        league: team.league?.type,
+        tier: team.tierType,
+        rating: team.rating ?? undefined,
+        globalRank: team.globalRank,
+        regionRank: team.regionRank,
+        games,
+        wins,
+        losses,
+        winRate: games ? (wins ?? 0) / games : undefined,
+      };
+    });
   });
-  return rows;
 }

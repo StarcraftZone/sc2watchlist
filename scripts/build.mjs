@@ -100,7 +100,7 @@ function page(id, base) {
 
       <div class="table-scroll" id="table-scroll" tabindex="0" role="region" aria-label="天梯数据" hidden>
         <table>
-          <caption class="sr-only">每个账号显示当前赛季 MMR 最高的种族</caption>
+          <caption class="sr-only">各账号当前赛季的 1v1 天梯数据</caption>
           <thead><tr>
             <th scope="col">全球排名</th><th scope="col">区域排名</th><th scope="col">账号</th>
             <th scope="col">MMR</th><th scope="col">区域</th><th scope="col">种族</th>

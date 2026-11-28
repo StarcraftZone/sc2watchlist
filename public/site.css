@@ -73,6 +73,7 @@ h2 { font-size: 1.25rem; margin: 0; letter-spacing: .025em; }
 table { width: 100%; min-width: 740px; border-collapse: collapse; text-align: left; }
 th { color: #b8bfd0; background: #1b1e29; font-size: .875rem; font-weight: 550; padding: 12px 12px; border-block: 1px solid var(--line); }
 td { padding: 12px; height: 59px; border-bottom: 1px solid #272b37; white-space: nowrap; font-size: .925rem; color: #c3c9d6; }
+tbody tr:last-child td { border-bottom: 0; }
 th:first-child, td:first-child { padding-left: 24px; }
 th:last-child, td:last-child { padding-right: 24px; }
 tr:hover td { background: #1a1e29; }
