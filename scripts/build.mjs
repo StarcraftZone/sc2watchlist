@@ -18,9 +18,7 @@ function validate({ defaultId, watchlists }) {
   }
   for (const [id, list] of Object.entries(watchlists)) {
     if (!/^[1-9]\d*$/.test(id)) throw new Error(`名单 ID 必须是正整数，且不能以 0 开头：${id}`);
-    if (!isText(list?.name) || (list.description !== undefined && !isText(list.description))) {
-      throw new Error(`/${id} 缺少有效的 name 或 description`);
-    }
+    if (!isText(list?.name)) throw new Error(`/${id} 缺少有效的 name`);
     if (!Array.isArray(list.players) || list.players.length > maxPlayers) {
       throw new Error(`/${id} 的 players 必须是数组，最多包含 ${maxPlayers} 个账号`);
     }
@@ -46,7 +44,6 @@ function escapeHtml(value) {
 function page(id, base) {
   const list = config.watchlists[id];
   const name = escapeHtml(list.name);
-  const description = escapeHtml(list.description ?? '查看当前赛季的星际争霸 II 1v1 天梯排名。');
   const players = JSON.stringify(list.players).replaceAll('<', '\\u003c');
 
   return `<!doctype html>
@@ -54,27 +51,22 @@ function page(id, base) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="${description}">
   <meta name="theme-color" content="#11141b">
-  <title>${name} · 星际 II 天梯关注</title>
+  <title>${name} · 星际2 天梯关注</title>
   <link rel="stylesheet" href="${base}assets/site.css">
   <script type="module" src="${base}assets/site.js"></script>
 </head>
 <body>
   <header class="masthead">
     <div class="frame masthead-inner">
-      <a href="${base}" class="brand"><span class="brand-mark" aria-hidden="true">Ⅱ</span><span>星际 II <b>天梯关注</b></span></a>
+      <a href="${base}" class="brand"><span class="brand-mark" aria-hidden="true">★</span><span>星际2 <b>天梯关注</b></span></a>
       <a class="repo" href="${repository}">GitHub 仓库</a>
     </div>
   </header>
 
   <main class="frame">
     <section class="hero" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <p class="eyebrow">STARCRAFT II <span></span> 1V1 LADDER</p>
-        <h1 id="page-title">${name}</h1>
-        <p class="description">${description}</p>
-      </div>
+      <h1 id="page-title">${name}</h1>
       <dl class="metrics">
         <div><dt>关注账号</dt><dd>${list.players.length}</dd></div>
         <div><dt>最高 MMR</dt><dd id="highest">—</dd></div>
