@@ -84,13 +84,12 @@ h2 { font-size: 1.125rem; margin: 0; }
 .controls :disabled { cursor: default; opacity: .55; }
 
 .table-scroll { overflow-x: auto; border: 1px solid var(--line); background: var(--surface); }
-table { width: 100%; min-width: 790px; border-collapse: collapse; text-align: left; }
+table { width: 100%; min-width: 790px; border-collapse: collapse; }
+th, td { text-align: center; }
 th { color: #c9ddf5; background: var(--raised); font-size: .875rem; font-weight: 600; padding: 13px 12px; border-bottom: 1px solid var(--line); }
 td { padding: 12px; height: 61px; border-bottom: 1px solid var(--rule); white-space: nowrap; font-size: .925rem; color: #cedbee; }
 tbody tr:nth-child(even) td { background: #0f223b; }
 tbody tr:last-child td { border-bottom: 0; }
-th:first-child, td:first-child { padding-left: 18px; }
-th:last-child, td:last-child { padding-right: 18px; }
 tbody tr:hover td { background: #16304f; }
 .account a { color: #9ed8ff; font-size: 1rem; font-weight: 700; }
 .account a:hover { color: #d3efff; text-decoration: underline; }
@@ -116,5 +115,8 @@ footer a { color: #bcd9f6; }
   .metrics div { padding-inline: 9px 4px; }
   .metrics dt { font-size: .8rem; }
   .panel-head { flex-direction: column; align-items: flex-start; padding: 14px; }
+  table { min-width: 0; }
+  th, td { padding-inline: 7px; }
+  th { white-space: nowrap; }
   .status { padding-inline: 14px; }
 }

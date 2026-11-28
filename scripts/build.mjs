@@ -94,10 +94,11 @@ function page(id, base) {
         <table>
           <caption class="sr-only">各账号当前赛季的 1v1 天梯数据</caption>
           <thead><tr>
-            <th scope="col">全球排名</th><th scope="col">区域排名</th><th scope="col">账号</th>
+            <th scope="col">排名</th><th scope="col">账号</th>
             <th scope="col">MMR</th><th scope="col">区域</th><th scope="col">种族</th>
             <th scope="col">段位</th><th scope="col">场次</th><th scope="col">胜场</th>
             <th scope="col">败场</th><th scope="col">胜率</th>
+            <th scope="col">全球排名</th><th scope="col">区域排名</th>
           </tr></thead>
           <tbody id="rows"></tbody>
         </table>

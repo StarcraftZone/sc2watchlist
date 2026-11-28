@@ -11,7 +11,7 @@ const season = document.querySelector('#season');
 const highest = document.querySelector('#highest');
 const bestRank = document.querySelector('#best-rank');
 
-const number = new Intl.NumberFormat('zh-CN');
+const number = new Intl.NumberFormat('zh-CN', { useGrouping: false });
 const percent = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 1 });
 const regions = { US: '美服', EU: '欧服', KR: '韩服', CN: '国服' };
 const races = { TERRAN: '人族', PROTOSS: '神族', ZERG: '虫族', RANDOM: '随机' };
@@ -22,7 +22,7 @@ const base = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) ? '
 let rows;
 
 function formatRank(rank) {
-  return Number.isFinite(rank) && rank > 0 ? `#${number.format(rank)}` : mark;
+  return rank > 0 ? formatNumber(rank) : mark;
 }
 
 function formatNumber(value) {
@@ -52,8 +52,7 @@ function renderRow(row) {
     account.append(details);
   }
   element.append(
-    cell(formatRank(row.globalRank), 'number rank'),
-    cell(formatRank(row.regionRank), 'number'),
+    cell(formatRank(row.watchlistRank), 'number rank'),
     account,
     cell(formatNumber(row.rating), 'number rating'),
     cell(regions[row.region] ?? mark),
@@ -63,12 +62,19 @@ function renderRow(row) {
     cell(formatNumber(row.wins), 'number'),
     cell(formatNumber(row.losses), 'number'),
     cell(row.winRate === undefined ? mark : percent.format(row.winRate), 'number'),
+    cell(formatRank(row.globalRank), 'number rank'),
+    cell(formatRank(row.regionRank), 'number'),
   );
   return element;
 }
 
 function render() {
-  const visible = region.value ? rows.filter((row) => row.region === region.value) : rows;
+  const sortBy = sort.value;
+  const ordered = sortRows(rows, sortBy).map((row, index) => {
+    const hasRank = sortBy === 'rating' ? Number.isFinite(row.rating) : row.globalRank > 0;
+    return { ...row, watchlistRank: hasRank ? index + 1 : undefined };
+  });
+  const visible = region.value ? ordered.filter((row) => row.region === region.value) : ordered;
   const seasons = [...new Set(visible.filter((row) => row.season)
     .map(({ season }) => `${season.year} 年第 ${season.number} 赛季`))];
   season.textContent = seasons.length === 1 ? seasons[0] : '各区域当前赛季';
@@ -78,7 +84,7 @@ function render() {
   bestRank.textContent = formatRank(Math.min(...ranked.map((row) => row.globalRank), Infinity));
   highest.textContent = rated.length ? number.format(Math.max(...rated.map((row) => row.rating))) : mark;
 
-  rowsElement.replaceChildren(...sortRows(visible, sort.value).map(renderRow));
+  rowsElement.replaceChildren(...visible.map(renderRow));
   table.hidden = false;
   status.hidden = true;
 }
