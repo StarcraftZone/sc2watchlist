@@ -4,7 +4,8 @@
     "1": {
       "name": "星际2切磋群",
       "players": [
-        { "characterId": 297990, "name": "HADB" }
+        { "characterId": 297990, "name": "HADB" },
+        { "characterId": 1912699, "name": "不动明王" }
       ]
     }
   }
