@@ -51,12 +51,12 @@ function page(id, base) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11141b">
+  <meta name="theme-color" content="#0b1e36">
   <title>${name} · 星际2 天梯关注</title>
   <link rel="stylesheet" href="${base}assets/site.css">
   <script type="module" src="${base}assets/site.js"></script>
 </head>
-<body>
+<body class="page-backdrop">
   <header class="masthead">
     <div class="frame masthead-inner">
       <a href="${base}" class="brand"><span class="brand-mark" aria-hidden="true">★</span><span>星际2 <b>天梯关注</b></span></a>
@@ -124,7 +124,7 @@ await writeFile(new URL('index.html', output), page(config.defaultId, './'));
 await writeFile(new URL('404.html', output), `<!doctype html>
 <html lang="zh-CN"><meta charset="utf-8"><title>找不到关注名单</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<body style="color-scheme:dark;background:#11141b;color:#eff3f8;font:1rem system-ui;margin:4rem 2rem">
+<body style="color-scheme:dark;background:#0c1424;color:#e4edf9;font:1rem system-ui;margin:4rem 2rem">
 <h1>找不到关注名单</h1><p>请确认 URL 中的名单 ID 已配置。</p>
 </body></html>`);
 for (const id of Object.keys(config.watchlists)) {
