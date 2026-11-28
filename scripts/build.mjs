@@ -47,9 +47,6 @@ function page(id, base) {
   const list = config.watchlists[id];
   const name = escapeHtml(list.name);
   const description = escapeHtml(list.description ?? '查看当前赛季的星际争霸 II 1v1 天梯排名。');
-  const tabs = Object.entries(config.watchlists).map(([tabId, tab]) => (
-    `<a href="${base}${tabId}/"${tabId === id ? ' aria-current="page"' : ''}>${escapeHtml(tab.name)}</a>`
-  )).join('');
   const players = JSON.stringify(list.players).replaceAll('<', '\\u003c');
 
   return `<!doctype html>
@@ -84,8 +81,6 @@ function page(id, base) {
         <div><dt>最佳全球排名</dt><dd id="best-rank">—</dd></div>
       </dl>
     </section>
-
-    <nav class="watchlists" aria-label="关注名单">${tabs}</nav>
 
     <section class="panel" aria-labelledby="ladder-title">
       <div class="panel-head">
