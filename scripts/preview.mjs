@@ -5,7 +5,13 @@ import { pulseApi } from '../public/ladder.js';
 const host = '127.0.0.1';
 const port = Number(process.env.PORT ?? 4173);
 const output = new URL('../dist/', import.meta.url);
-const mediaTypes = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8' };
+const mediaTypes = {
+  html: 'text/html; charset=utf-8',
+  js: 'text/javascript; charset=utf-8',
+  css: 'text/css; charset=utf-8',
+  png: 'image/png',
+  svg: 'image/svg+xml',
+};
 
 const server = createServer(async (request, response) => {
   const url = new URL(request.url, `http://${host}`);
@@ -25,7 +31,7 @@ const server = createServer(async (request, response) => {
   }
 
   const numbered = pathname.match(/^\/([1-9]\d*)\/?$/);
-  const asset = pathname.match(/^\/assets\/([\w-]+\.(?:js|css))$/);
+  const asset = pathname.match(/^\/assets\/([\w-]+\.(?:js|css)|league\/[\w-]+\.png|race\/[\w-]+\.svg)$/);
   const file = pathname === '/' ? 'index.html' : numbered ? `${numbered[1]}/index.html` : asset ? `assets/${asset[1]}` : null;
   const body = file && await readFile(new URL(file, output)).catch(() => null);
 

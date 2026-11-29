@@ -78,7 +78,6 @@ export async function loadLadder(players, base, now = Date.now()) {
     const account = {
       characterId,
       name: name ?? member?.proNickname ?? member?.character.name ?? `角色 ${characterId}`,
-      account: member?.character.name,
       region,
       season: regionalSeasons.get(region),
     };

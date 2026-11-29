@@ -15,8 +15,11 @@ const number = new Intl.NumberFormat('zh-CN', { useGrouping: false });
 const percent = new Intl.NumberFormat('zh-CN', { style: 'percent', maximumFractionDigits: 1 });
 const regions = { US: '美服', EU: '欧服', KR: '韩服', CN: '国服' };
 const races = { TERRAN: '人族', PROTOSS: '神族', ZERG: '虫族', RANDOM: '随机' };
-const leagues = ['青铜', '白银', '黄金', '铂金', '钻石', '大师', '宗师'];
-const tiers = ['I', 'II', 'III'];
+const leagues = [
+  ['bronze', '青铜'], ['silver', '白银'], ['gold', '黄金'], ['platinum', '铂金'],
+  ['diamond', '钻石'], ['master', '大师'], ['grandmaster', '宗师'],
+];
+const tiers = ['1', '2', '3'];
 const mark = '—';
 const base = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) ? '/api' : pulseApi;
 let rows;
@@ -36,34 +39,55 @@ function cell(text, className = '') {
   return element;
 }
 
-function renderRow(row) {
-  const element = document.createElement('tr');
+function renderLeagueBadge(row) {
   const league = leagues[row.league];
+  if (!league) return;
+
+  const [key, label] = league;
   const tier = tiers[row.tier];
-  const division = league ? [league, tier].filter(Boolean).join(' ') : (row.rating === undefined ? '暂无数据' : mark);
-  const account = cell('', 'account');
+  const filename = key === 'grandmaster' ? key : `${key}_${tier ?? '3'}`;
+  const badge = document.createElement('img');
+  badge.className = 'league-badge';
+  badge.src = new URL(`./league/${filename}.png`, import.meta.url).href;
+  badge.alt = tier ? `${label} ${tier}` : label;
+  badge.title = badge.alt;
+  return badge;
+}
+
+function renderCharacter(row) {
+  const element = cell('', 'character');
   const link = document.createElement('a');
   link.href = `https://sc2pulse.nephest.com/sc2/?type=character&id=${row.characterId}&m=1`;
-  link.textContent = row.name;
-  account.append(link);
-  if (row.account && row.account !== row.name) {
-    const details = document.createElement('small');
-    details.textContent = row.account;
-    account.append(details);
+  const badge = renderLeagueBadge(row);
+  if (badge) link.append(badge);
+
+  const raceLabel = races[row.race];
+  if (raceLabel) {
+    const icon = document.createElement('span');
+    icon.className = `race-icon ${row.race.toLowerCase()}`;
+    icon.title = raceLabel;
+    icon.setAttribute('role', 'img');
+    icon.setAttribute('aria-label', raceLabel);
+    link.append(icon);
   }
+  link.append(row.name);
+  element.append(link);
+  return element;
+}
+
+function renderRow(row) {
+  const element = document.createElement('tr');
+  const regionRank = formatRank(row.regionRank);
   element.append(
     cell(formatRank(row.watchlistRank), 'number rank'),
-    account,
+    renderCharacter(row),
     cell(formatNumber(row.rating), 'number rating'),
-    cell(regions[row.region] ?? mark),
-    cell(races[row.race] ?? mark, 'race ' + (row.race?.toLowerCase() ?? '')),
-    cell(division),
     cell(formatNumber(row.games), 'number'),
     cell(formatNumber(row.wins), 'number'),
     cell(formatNumber(row.losses), 'number'),
     cell(row.winRate === undefined ? mark : percent.format(row.winRate), 'number'),
-    cell(formatRank(row.globalRank), 'number rank'),
-    cell(formatRank(row.regionRank), 'number'),
+    cell(formatRank(row.globalRank), 'number'),
+    cell(row.region ? `${row.region} ${regionRank}` : regionRank, 'number'),
   );
   return element;
 }
