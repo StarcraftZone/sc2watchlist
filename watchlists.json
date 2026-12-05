@@ -6,7 +6,8 @@
       "players": [
         { "characterId": 297990, "name": "HADB" },
         { "characterId": 1912699, "name": "不动明王" },
-        { "characterId": 341444639, "name": "ZIMBA" }
+        { "characterId": 341444639, "name": "ZIMBA" },
+        { "characterId": 294110, "name": "飞翔机机器人" }
       ]
     }
   }
